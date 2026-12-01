@@ -50,7 +50,21 @@ try {
         Copy-Item (Join-Path $patches 'librsvg-pixbufloader-svg.patch') ./ports/librsvg/add-pixbufloader-svg.patch
         (Get-Content ./ports/librsvg/portfile.cmake) -replace 'meson-pkgconfig-and-def-file\.patch', "meson-pkgconfig-and-def-file.patch`n        add-pixbufloader-svg.patch" | Set-Content ./ports/librsvg/portfile.cmake
 
-        ./bootstrap-vcpkg.bat -disableMetrics
+        $attempts = 3
+        for ($attempt = 1; $attempt -le $attempts; $attempt++) {
+            try {
+                ./bootstrap-vcpkg.bat -disableMetrics
+                break
+            }
+            catch {
+                if ($attempt -eq $attempts) {
+                    throw
+                }
+                $delay = 5 * $attempt
+                Write-Warning "bootstrap-vcpkg failed on attempt $attempt of $attempts; retrying in $delay seconds"
+                Start-Sleep -Seconds $delay
+            }
+        }
         foreach ($port in 'gdk-pixbuf', 'freetype') {
             ./vcpkg format-manifest ports/$port/vcpkg.json
             git add ports/$port
