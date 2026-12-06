@@ -9,6 +9,7 @@ on:
     tags:
       - 'v*'
     paths-ignore: &paths-ignore
+      - '.coderabbit.yaml'
       - '.github/dependabot.yml'
       - '.github/workflows/build-gtk-themes.yaml'
       - '.github/workflows/cleanup-caches.yml'
