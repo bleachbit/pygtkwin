@@ -25,9 +25,9 @@ concurrency:
 jobs:
   zizmor:
     name: Run zizmor
-    # The zizmor action needs a working Docker daemon, which ubuntu-slim lacks.
+    # The zizmor action needs a working Docker daemon, which ubuntu-slim lacks
     runs-on: ubuntu-latest
-    # Normal runtime is under 30 seconds.
+    # Normal runtime is under 30 seconds
     timeout-minutes: 5
 
     permissions:

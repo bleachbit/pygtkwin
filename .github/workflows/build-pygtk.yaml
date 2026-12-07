@@ -42,7 +42,7 @@ jobs:
   vcpkg-build:
     name: Build python and PyGTK (${{ matrix.triplet }})
     runs-on: windows-latest
-    timeout-minutes: 180
+    timeout-minutes: 90
     permissions:
       contents: read
     strategy:
@@ -128,8 +128,7 @@ jobs:
         run: |
           ./scripts/validate-build.sh "vcpkg/installed/$VCPKG_TRIPLET"
 
-      # Release artifacts are signed by the isolated sign-release job.
-
+      # Release artifacts are signed by the isolated sign-release job
       - name: Package the build
         shell: pwsh
         env:
@@ -137,6 +136,7 @@ jobs:
           COMPRESSION_LEVEL: ${{ github.ref_type == 'tag' && '9' || '5' }}
         run: ./scripts/package-build.ps1 -Triplet $env:VCPKG_TRIPLET -Archive "$env:GTK_BUILD_NAME.7z" -Level $env:COMPRESSION_LEVEL
 
+      # Runs the Python in vcpkg_installed, which only packaging creates
       - name: Test the build
         shell: pwsh
         run: ./scripts/test-build.ps1
@@ -168,7 +168,7 @@ jobs:
   pygobject-build:
     name: Build pygobject (${{ matrix.triplet }})
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     permissions:
       contents: read
     needs: vcpkg-build
@@ -214,8 +214,7 @@ jobs:
         shell: pwsh
         run: ./scripts/test-pygobject.ps1 -Wheel $env:PYGOBJECT_WHL
 
-      # The isolated sign-release job signs and repacks the wheel.
-
+      # The isolated sign-release job signs and repacks the wheel
       - name: Upload unsigned wheel
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -232,7 +231,7 @@ jobs:
     name: Test signing preparation
     if: github.ref_type != 'tag'
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     needs: [vcpkg-build, pygobject-build]
     permissions:
       contents: read

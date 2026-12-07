@@ -48,7 +48,7 @@ jobs:
         run: ./scripts/install-theme-tools.sh
 
       - name: Install svgo
-        # Ignore scripts to avoid potential security issues.
+        # Ignore scripts to avoid potential security issues
         run: npm ci --ignore-scripts
 
       - name: Cache optimized theme assets
