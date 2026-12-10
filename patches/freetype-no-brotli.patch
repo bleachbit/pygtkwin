@@ -4,7 +4,7 @@ diff --git a/ports/freetype/vcpkg.json b/ports/freetype/vcpkg.json
 @@ -1,6 +1,7 @@
  {
    "name": "freetype",
-   "version": "2.14.3",
+   "version": "2.15.0",
 +  "port-version": 1,
    "description": "A library to render fonts.",
    "homepage": "https://www.freetype.org/",
