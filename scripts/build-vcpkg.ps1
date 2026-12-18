@@ -22,7 +22,7 @@ $ports = @(
     'python3'
     'fontconfig[tools]'
     'gobject-introspection'
-    'harfbuzz[introspection]'
+    'harfbuzz[directwrite,introspection]'
     'pango[introspection]'
     'gdk-pixbuf[introspection]'
     'atk[introspection]'
