@@ -1,6 +1,6 @@
 build==1.6.1
 colorama==0.4.6
-meson==1.12.1
+meson==1.13.1
 meson-python==0.22.1
 ninja==1.13.2
 packaging==26.4
